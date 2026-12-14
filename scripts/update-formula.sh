@@ -26,12 +26,10 @@ AMD="csg_${TAG}_darwin_amd64.tar.gz"
 ARM_SHA="$(sha "$ARM")"; AMD_SHA="$(sha "$AMD")"
 [ -n "$ARM_SHA" ] && [ -n "$AMD_SHA" ] || die "$ARM or $AMD is not listed in SHA256SUMS of $TAG"
 
-VERSION="${TAG#v}"
 cat > "$HERE/Formula/csg.rb" <<RUBY
 class Csg < Formula
   desc "Guided setup and health check for the CSG macOS baseline"
   homepage "https://github.com/$TAP_REPO"
-  version "$VERSION"
 
   on_macos do
     on_arm do

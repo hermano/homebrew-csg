@@ -1,7 +1,6 @@
 class Csg < Formula
   desc "Guided setup and health check for the CSG macOS baseline"
   homepage "https://github.com/hermano/homebrew-csg"
-  version "1.4"
 
   on_macos do
     on_arm do
