@@ -4,12 +4,12 @@ class Csg < Formula
 
   on_macos do
     on_arm do
-      url "https://github.com/hermano/homebrew-csg/releases/download/v1.4/csg_v1.4_darwin_arm64.tar.gz"
-      sha256 "62f7d82e46459cc490e0932cc08232736ebeb89ea4ced19f5a0c56e5477a2932"
+      url "https://github.com/hermano/homebrew-csg/releases/download/v1.5/csg_v1.5_darwin_arm64.tar.gz"
+      sha256 "991dcefc194a578f11814cb7ed6e083b9120c2ae26357d2138da5194345ca6be"
     end
     on_intel do
-      url "https://github.com/hermano/homebrew-csg/releases/download/v1.4/csg_v1.4_darwin_amd64.tar.gz"
-      sha256 "4eca03e044163ed57ca7417b38a4f8d7dafa403b0b41e7babc870eccbdf472e1"
+      url "https://github.com/hermano/homebrew-csg/releases/download/v1.5/csg_v1.5_darwin_amd64.tar.gz"
+      sha256 "b192c5ce184d194302e30abcc4b47260ed616534abe9c5d576a8f12a3645e4b8"
     end
   end
 
