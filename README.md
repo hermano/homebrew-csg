@@ -20,16 +20,11 @@ Homebrew 7 asks you to trust a third-party tap (`brew trust hermano/csg`). nix-d
 ### With nix-darwin and nix-homebrew
 
 On a Mac managed by `nix-homebrew` the directory `/opt/homebrew/Library/Taps` belongs to root, so
-`brew tap` as a normal user fails (`Permission denied`; observed). Taps are declared in the Nix
-configuration instead, as a flake input:
-
-```nix
-inputs.homebrew-csg = { url = "git+ssh://git@github.com/hermano/homebrew-csg"; flake = false; };
-# nix-homebrew.taps."hermano/homebrew-csg" = inputs.homebrew-csg;
-# homebrew.brews = [ "hermano/csg/csg" ];
-```
-
-**Not tested yet.**
+`brew tap` as a normal user fails (`Permission denied`; observed). The CSG baseline therefore declares this
+tap in the Nix configuration (flake input `homebrew-csg`, `nix-homebrew.taps`, trust for the one formula,
+`homebrew.brews`); it is on by default (`installCsg`) and only keeps `csg` installed on a Mac that already
+runs the configuration. A fresh Mac does not need it: use `brew tap`, the `.pkg` or `install.sh` first.
+The system builds with it (`darwin-rebuild build`); applying it on a Mac has not been tested yet.
 
 ## Tested
 
