@@ -4,16 +4,15 @@ Homebrew tap for the `csg` command of the CSG macOS baseline
 ([hermano/csg-nix](https://github.com/hermano/csg-nix), private).
 
 ```sh
-# the release assets live in a private repository: give Homebrew a token with read access to it
-export HOMEBREW_GITHUB_API_TOKEN="$(gh auth token)"
-
-brew tap hermano/csg git@github.com:hermano/homebrew-csg.git
+brew tap hermano/csg
 brew install hermano/csg/csg
 csg doctor
 ```
 
-The token is only used to download the release archive; Homebrew expands it while downloading and keeps it
-out of the formula. Without access to the private repository the download fails.
+No token, no GitHub account needed: the release files are published in this public repository
+(Releases). The source code of the command lives in a private repository.
+
+Other ways to install the same files (macOS package `.pkg`, `install.sh`) are on the Releases page.
 
 Homebrew 7 asks you to trust a third-party tap (`brew trust hermano/csg`). nix-darwin writes
 `trusted: true` into the generated Brewfile, so this is not needed there.
@@ -30,7 +29,7 @@ inputs.homebrew-csg = { url = "git+ssh://git@github.com/hermano/homebrew-csg"; f
 # homebrew.brews = [ "hermano/csg/csg" ];
 ```
 
-**Not tested yet.** The formula itself was tested with a plain Homebrew (see below).
+**Not tested yet.**
 
 ## Tested
 
@@ -41,9 +40,11 @@ The installed binary carries no quarantine flag and is ad hoc signed, so Gatekee
 
 ## Updating the formula for a new release
 
+The release workflow of the source repository uploads the files to this repository and then runs
+
 ```sh
-scripts/update-formula.sh v1.5     # needs the GitHub CLI with read access to hermano/csg-nix
+scripts/update-formula.sh v1.5
 git commit -am "csg 1.5" && git push
 ```
 
-The script takes the asset ids and the SHA-256 sums from the release.
+by itself. By hand it works the same, once the release exists here.
